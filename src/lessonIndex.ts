@@ -1,7 +1,7 @@
 // Списък на всички уроци за търсачката: име, група, предмет и краткото описание от pages.ts.
 
 import { lessonPages } from './pages';
-import { aiTopics, astronomyTopics, biologyTopics, chemistryTopics, geographyTopics, mathTopics, physicsTopics } from './topics';
+import { aiTopics, astronomyTopics, biologyTopics, chemistryTopics, geographyTopics, informaticsTopics, mathTopics, physicsTopics } from './topics';
 
 export type LessonEntry = {
   path: string;
@@ -20,6 +20,7 @@ const SUBJECTS: [string, string, typeof mathTopics][] = [
   ['Химия', '/chemistry', chemistryTopics],
   ['Биология', '/biology', biologyTopics],
   ['География', '/geography', geographyTopics],
+  ['Информатика', '/informatics', informaticsTopics],
   ['Изкуствен интелект', '/ai', aiTopics],
 ];
 

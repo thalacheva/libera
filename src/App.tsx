@@ -147,6 +147,25 @@ const PoliticalMap = lazy(() => import('./geography/regions/PoliticalMap').then(
 const Europe = lazy(() => import('./geography/regions/Europe').then(m => ({default: m.Europe})));
 const BulgariaNature = lazy(() => import('./geography/regions/BulgariaNature').then(m => ({default: m.BulgariaNature})));
 const BulgariaSociety = lazy(() => import('./geography/regions/BulgariaSociety').then(m => ({default: m.BulgariaSociety})));
+const BinaryNumbers = lazy(() => import('./informatics/basics/BinaryNumbers').then(m => ({default: m.BinaryNumbers})));
+const InfoCoding = lazy(() => import('./informatics/basics/InfoCoding').then(m => ({default: m.InfoCoding})));
+const WhatIsAlgorithm = lazy(() => import('./informatics/basics/WhatIsAlgorithm').then(m => ({default: m.WhatIsAlgorithm})));
+const Complexity = lazy(() => import('./informatics/basics/Complexity').then(m => ({default: m.Complexity})));
+const SearchAlgorithms = lazy(() => import('./informatics/sorting/SearchAlgorithms').then(m => ({default: m.SearchAlgorithms})));
+const SimpleSorts = lazy(() => import('./informatics/sorting/SimpleSorts').then(m => ({default: m.SimpleSorts})));
+const FastSorts = lazy(() => import('./informatics/sorting/FastSorts').then(m => ({default: m.FastSorts})));
+const SortingLimits = lazy(() => import('./informatics/sorting/SortingLimits').then(m => ({default: m.SortingLimits})));
+const Recursion = lazy(() => import('./informatics/techniques/Recursion').then(m => ({default: m.Recursion})));
+const Backtracking = lazy(() => import('./informatics/techniques/Backtracking').then(m => ({default: m.Backtracking})));
+const GreedyAlgorithms = lazy(() => import('./informatics/techniques/GreedyAlgorithms').then(m => ({default: m.GreedyAlgorithms})));
+const DynamicProgramming = lazy(() => import('./informatics/techniques/DynamicProgramming').then(m => ({default: m.DynamicProgramming})));
+const DpClassics = lazy(() => import('./informatics/techniques/DpClassics').then(m => ({default: m.DpClassics})));
+const ArraysLists = lazy(() => import('./informatics/structures/ArraysLists').then(m => ({default: m.ArraysLists})));
+const StackQueue = lazy(() => import('./informatics/structures/StackQueue').then(m => ({default: m.StackQueue})));
+const HashTables = lazy(() => import('./informatics/structures/HashTables').then(m => ({default: m.HashTables})));
+const SearchTrees = lazy(() => import('./informatics/structures/SearchTrees').then(m => ({default: m.SearchTrees})));
+const HeapQueue = lazy(() => import('./informatics/structures/HeapQueue').then(m => ({default: m.HeapQueue})));
+const RangeQueries = lazy(() => import('./informatics/structures/RangeQueries').then(m => ({default: m.RangeQueries})));
 const ThinkingMachines = lazy(() => import('./ai/history/ThinkingMachines').then(m => ({default: m.ThinkingMachines})));
 const RulesVsLearning = lazy(() => import('./ai/history/RulesVsLearning').then(m => ({default: m.RulesVsLearning})));
 const DeepLearningEra = lazy(() => import('./ai/history/DeepLearningEra').then(m => ({default: m.DeepLearningEra})));
@@ -468,6 +487,36 @@ function App() {
                 <Route path="europe" element={<Europe />} />
                 <Route path="bulgaria-nature" element={<BulgariaNature />} />
                 <Route path="bulgaria-society" element={<BulgariaSociety />} />
+              </Route>
+            </Route>
+            <Route path="informatics">
+              <Route index element={<SectionHome area="informatics" />} />
+              <Route path="basics">
+                <Route path="binary" element={<BinaryNumbers />} />
+                <Route path="information" element={<InfoCoding />} />
+                <Route path="algorithms" element={<WhatIsAlgorithm />} />
+                <Route path="complexity" element={<Complexity />} />
+              </Route>
+              <Route path="sorting">
+                <Route path="search" element={<SearchAlgorithms />} />
+                <Route path="simple-sorts" element={<SimpleSorts />} />
+                <Route path="fast-sorts" element={<FastSorts />} />
+                <Route path="limits" element={<SortingLimits />} />
+              </Route>
+              <Route path="techniques">
+                <Route path="recursion" element={<Recursion />} />
+                <Route path="backtracking" element={<Backtracking />} />
+                <Route path="greedy" element={<GreedyAlgorithms />} />
+                <Route path="dynamic-programming" element={<DynamicProgramming />} />
+                <Route path="dp-classics" element={<DpClassics />} />
+              </Route>
+              <Route path="structures">
+                <Route path="lists" element={<ArraysLists />} />
+                <Route path="stack-queue" element={<StackQueue />} />
+                <Route path="hashing" element={<HashTables />} />
+                <Route path="search-trees" element={<SearchTrees />} />
+                <Route path="heap" element={<HeapQueue />} />
+                <Route path="range-queries" element={<RangeQueries />} />
               </Route>
             </Route>
             <Route path="ai">

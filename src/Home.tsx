@@ -1,9 +1,8 @@
-import {Atom, BookA, BookMarked, Brain, ChevronDown, ChevronRight, FlaskConical, Globe, Leaf, PencilLine, Sigma, Target, Telescope, TrendingUp, Trophy} from 'lucide-react';
+import {Atom, Binary, BookA, BookMarked, Brain, ChevronDown, ChevronRight, FlaskConical, Globe, Leaf, PencilLine, Sigma, Target, Telescope, TrendingUp, Trophy} from 'lucide-react';
 import {useState, type ReactNode} from 'react';
 import {Link} from 'react-router-dom';
 import LessonSearch from '~/LessonSearch';
-import {astronomyTopics, biologyTopics, chemistryTopics, aiTopics, geographyTopics, lessonCount, mathTopics, physicsTopics} from '~/topics';
-import {AI_PLANNED_LESSONS} from '~/topics';
+import {astronomyTopics, biologyTopics, chemistryTopics, aiTopics, geographyTopics, informaticsTopics, isWip, lessonCount, mathTopics, physicsTopics} from '~/topics';
 
 const FEATURES = [
   {
@@ -60,6 +59,11 @@ const ACCENTS = {
     title: 'text-sky-700 dark:text-sky-300',
     hover: 'hover:text-sky-700 dark:hover:text-sky-300',
   },
+  lime: {
+    icon: 'text-lime-600 dark:text-lime-400',
+    title: 'text-lime-700 dark:text-lime-300',
+    hover: 'hover:text-lime-700 dark:hover:text-lime-300',
+  },
   fuchsia: {
     icon: 'text-fuchsia-600 dark:text-fuchsia-400',
     title: 'text-fuchsia-700 dark:text-fuchsia-300',
@@ -77,6 +81,7 @@ const SUBJECTS = [
   {to: '/chemistry', label: 'Химия', icon: FlaskConical, accent: ACCENTS.amber, topics: chemistryTopics},
   {to: '/biology', label: 'Биология', icon: Leaf, accent: ACCENTS.rose, topics: biologyTopics},
   {to: '/geography', label: 'География', icon: Globe, accent: ACCENTS.sky, topics: geographyTopics},
+  {to: '/informatics', label: 'Информатика', icon: Binary, accent: ACCENTS.lime, topics: informaticsTopics},
   {to: '/ai', label: 'Изкуствен интелект', icon: Brain, accent: ACCENTS.fuchsia, topics: aiTopics},
 ];
 
@@ -86,7 +91,7 @@ export function Home() {
       <div className="max-w-5xl mx-auto">
         <div className="bg-gradient-to-br from-blue-600 to-indigo-800 text-white p-5 sm:p-10 rounded-2xl mb-8 shadow-lg">
           <h1 className="text-2xl sm:text-4xl font-bold tracking-tight mb-3 sm:mb-4 text-balance">
-            Интерактивни уроци по математика, физика, астрономия, химия, биология, география и изкуствен интелект
+            Интерактивни уроци по математика, физика, астрономия, химия, биология, география, информатика и изкуствен интелект
           </h1>
           <p className="text-base sm:text-xl leading-relaxed text-blue-50 max-w-3xl mb-5 sm:mb-6">
             Libera е безплатен сайт на български за ученици, които искат да разберат материала, а не само да го
@@ -168,7 +173,7 @@ export function Home() {
               icon={icon}
               accent={accent}
               title={`${label} – ${lessonCount(topics.reduce((n, t) => n + t.subtopics.length, 0))}`}
-              wip={to === '/ai' && topics.reduce((n, t) => n + t.subtopics.length, 0) < AI_PLANNED_LESSONS}
+              wip={isWip(to.slice(1), topics)}
             />
             <TopicGrid topics={topics} accent={accent} />
           </section>

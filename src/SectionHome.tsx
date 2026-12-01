@@ -1,13 +1,13 @@
-import {ArrowRight, Atom, BookA, BookMarked, Brain, CheckCircle2, ChevronRight, FlaskConical, Globe, Leaf, Sigma, Telescope} from 'lucide-react';
+import {ArrowRight, Atom, Binary, BookA, BookMarked, Brain, CheckCircle2, ChevronRight, FlaskConical, Globe, Leaf, Sigma, Telescope} from 'lucide-react';
 import {useEffect, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {lessonPages} from '~/pages';
 import {hasActivity, lessonProgress} from '~/progress';
 import {SearchInput} from '~/LessonSearch';
 import {searchLessons} from '~/lessonIndex';
-import {AI_PLANNED_LESSONS, astronomyTopics, biologyTopics, chemistryTopics, aiTopics, geographyTopics, lessonCount, mathTopics, physicsTopics} from '~/topics';
+import {PLANNED_LESSONS, astronomyTopics, biologyTopics, chemistryTopics, aiTopics, geographyTopics, informaticsTopics, isWip, lessonCount, mathTopics, physicsTopics} from '~/topics';
 
-type Area = 'math' | 'physics' | 'astronomy' | 'chemistry' | 'biology' | 'geography' | 'ai';
+type Area = 'math' | 'physics' | 'astronomy' | 'chemistry' | 'biology' | 'geography' | 'informatics' | 'ai';
 type Lesson = {path: string; name: string};
 type Group = {name: string; lessons: Lesson[]};
 
@@ -79,6 +79,16 @@ const SECTIONS: Record<
     accent: 'text-sky-700 dark:text-sky-300',
     hover: 'hover:border-sky-300 dark:hover:border-sky-500/50',
   },
+  informatics: {
+    title: 'Информатика',
+    icon: Binary,
+    intro:
+      'Курс по информатика – от битовете и бройните системи през сортирането, рекурсията и динамичното програмиране до графите и границите на изчисленията. Във всеки урок има лаборатории, в които сам изпълняваш алгоритъма стъпка по стъпка, кратки примери на Python, бърз тест и задачи на три нива.',
+    groups: groupsOf(informaticsTopics),
+    hero: 'from-lime-600 to-green-800',
+    accent: 'text-lime-700 dark:text-lime-300',
+    hover: 'hover:border-lime-300 dark:hover:border-lime-500/50',
+  },
   ai: {
     title: 'Изкуствен интелект',
     icon: Brain,
@@ -112,7 +122,7 @@ export function SectionHome({area}: {area: Area}) {
   const groups = found ? allGroups.map(g => ({...g, lessons: g.lessons.filter(l => found.has(l.path))})).filter(g => g.lessons.length > 0) : allGroups;
   const lessons = allGroups.flatMap(g => g.lessons);
   const single = allGroups.length === 1;
-  const wip = area === 'ai' && lessons.length < AI_PLANNED_LESSONS;
+  const wip = isWip(area, allGroups.map(g => ({subtopics: g.lessons})));
 
   // Прогресът е в localStorage – чете се след зареждане, за да съвпада с готовия HTML
   const [started, setStarted] = useState<Set<string>>(new Set());
@@ -140,7 +150,7 @@ export function SectionHome({area}: {area: Area}) {
           </p>
           {wip && (
             <p className="-mt-3 mb-6 text-sm text-white/90">
-              Курсът още се пише: готови са {lessons.length} от планираните {AI_PLANNED_LESSONS} урока. Новите се появяват тук, щом станат готови.
+              Курсът още се пише: готови са {lessons.length} от планираните {PLANNED_LESSONS[area]} урока. Новите се появяват тук, щом станат готови.
             </p>
           )}
           <div className="flex flex-wrap gap-3">

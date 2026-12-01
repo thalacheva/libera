@@ -9,13 +9,14 @@ import {
   CHEMISTRY,
   CONSTANTS,
   GEOGRAPHY,
+  INFORMATICS,
   type Formula,
   type FormulaGroup,
   MATH,
   PHYSICS,
 } from './formulaData';
 
-type Filter = 'all' | 'math' | 'physics' | 'astronomy' | 'chemistry' | 'biology' | 'geography' | 'ai' | 'constants';
+type Filter = 'all' | 'math' | 'physics' | 'astronomy' | 'chemistry' | 'biology' | 'geography' | 'informatics' | 'ai' | 'constants';
 
 const FILTERS: { id: Filter; label: string }[] = [
   { id: 'all', label: 'Всичко' },
@@ -25,6 +26,7 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: 'chemistry', label: 'Химия' },
   { id: 'biology', label: 'Биология' },
   { id: 'geography', label: 'География' },
+  { id: 'informatics', label: 'Информатика' },
   { id: 'ai', label: 'Изкуствен интелект' },
   { id: 'constants', label: 'Константи' },
 ];
@@ -89,6 +91,10 @@ export function Formulas() {
         : [],
     [filter, query]
   );
+  const informatics = useMemo(
+    () => (filter === 'all' || filter === 'informatics' ? filterGroups(INFORMATICS.groups, query) : []),
+    [filter, query]
+  );
   const ai = useMemo(
     () => (filter === 'all' || filter === 'ai' ? filterGroups(AI.groups, query) : []),
     [filter, query]
@@ -116,7 +122,7 @@ export function Formulas() {
   );
 
   const count =
-    [...math, ...physics, ...astronomy, ...chemistry, ...biology, ...geography, ...ai].reduce((s, g) => s + g.formulas.length, 0) +
+    [...math, ...physics, ...astronomy, ...chemistry, ...biology, ...geography, ...informatics, ...ai].reduce((s, g) => s + g.formulas.length, 0) +
     constants.reduce((s, c) => s + c.items.length, 0);
 
   return (
@@ -206,6 +212,9 @@ export function Formulas() {
         {geography.length > 0 && (
           <SectionBlock title="География" accent="sky" groups={geography} />
         )}
+        {informatics.length > 0 && (
+          <SectionBlock title="Информатика" accent="lime" groups={informatics} />
+        )}
         {ai.length > 0 && (
           <SectionBlock title="Изкуствен интелект" accent="fuchsia" groups={ai} />
         )}
@@ -266,6 +275,7 @@ const accents = {
   amber: 'text-amber-700 dark:text-amber-300',
   rose: 'text-rose-700 dark:text-rose-300',
   sky: 'text-sky-700 dark:text-sky-300',
+  lime: 'text-lime-700 dark:text-lime-300',
   fuchsia: 'text-fuchsia-700 dark:text-fuchsia-300',
 };
 

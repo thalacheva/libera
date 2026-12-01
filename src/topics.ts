@@ -365,9 +365,59 @@ export const geographyTopics = [
   },
 ];
 
+// Информатика: в менюто са само групите, в които вече има уроци (целият план е в README).
+export const informaticsTopics = [
+  {
+    name: 'Информация и алгоритми',
+    path: '/informatics/basics',
+    subtopics: [
+      { name: 'Битове и бройни системи', path: '/binary' },
+      { name: 'Кодиране и компресия', path: '/information' },
+      { name: 'Що е алгоритъм', path: '/algorithms' },
+      { name: 'Сложност на алгоритмите', path: '/complexity' },
+    ],
+  },
+  {
+    name: 'Търсене и сортиране',
+    path: '/informatics/sorting',
+    subtopics: [
+      { name: 'Линейно и двоично търсене', path: '/search' },
+      { name: 'Прости сортировки', path: '/simple-sorts' },
+      { name: 'Бързи сортировки', path: '/fast-sorts' },
+      { name: 'Граници на сортирането', path: '/limits' },
+    ],
+  },
+  {
+    name: 'Подходи за решаване',
+    path: '/informatics/techniques',
+    subtopics: [
+      { name: 'Рекурсия', path: '/recursion' },
+      { name: 'Търсене с връщане', path: '/backtracking' },
+      { name: 'Алчни алгоритми', path: '/greedy' },
+      { name: 'Динамично програмиране', path: '/dynamic-programming' },
+      { name: 'Класически задачи с ДП', path: '/dp-classics' },
+    ],
+  },
+  {
+    name: 'Структури от данни',
+    path: '/informatics/structures',
+    subtopics: [
+      { name: 'Масиви и свързани списъци', path: '/lists' },
+      { name: 'Стек, опашка и дек', path: '/stack-queue' },
+      { name: 'Хеш-таблици', path: '/hashing' },
+      { name: 'Двоични дървета за търсене', path: '/search-trees' },
+      { name: 'Пирамида и приоритетна опашка', path: '/heap' },
+      { name: 'Заявки за интервали', path: '/range-queries' },
+    ],
+  },
+];
+
 // Изкуствен интелект: в менюто са само групите, в които вече има уроци (целият план е в README).
 /** Колко урока ще има курсът, когато е готов – докато са по-малко, разделът носи етикет „в разработка“. */
-export const AI_PLANNED_LESSONS = 27;
+export const PLANNED_LESSONS: Record<string, number> = { informatics: 29, ai: 27 };
+/** Курсът още се пише: готовите уроци са по-малко от планираните. `area` е името на раздела без наклонената черта. */
+export const isWip = (area: string, topics: { subtopics: unknown[] }[]) =>
+  topics.reduce((n, t) => n + t.subtopics.length, 0) < (PLANNED_LESSONS[area] ?? 0);
 export const aiTopics = [
   {
     name: 'Как се стигна дотук',

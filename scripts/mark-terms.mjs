@@ -87,6 +87,30 @@ const SKIP = {
   'src/geography/regions/Europe.tsx': ['artery'],
   // икономическо неравенство между областите
   'src/geography/regions/BulgariaSociety.tsx': ['inequality'],
+  // комбинации от битове, не съчетания от комбинаториката; обхват на числата
+  'src/informatics/basics/BinaryNumbers.tsx': ['combination', 'range'],
+  // решетка от пиксели; информационната ентропия, не термодинамичната; комбинация от клавиши
+  'src/informatics/basics/InfoCoding.tsx': ['diffraction-grating', 'entropy', 'combination'],
+  // „сто числа“; обхват на търсенето; нулите и единиците
+  'src/informatics/sorting/FastSorts.tsx': ['wto'],
+  // „сто милиона“; множеството като „черна кутия“; възли на дървото, не на стояща вълна
+  'src/informatics/basics/Complexity.tsx': ['wto', 'black-box-model'],
+  'src/informatics/sorting/SortingLimits.tsx': ['range', 'standing-wave'],
+  // редици от битове/знаци; хоризонтал на дъската; „алчен избор“ не е алчното декодиране; възли на дървото; решетка от клетки; триене на знак
+  'src/informatics/techniques/Backtracking.tsx': ['sequence', 'contour-line', 'greedy-decoding', 'standing-wave', 'wto', 'diffraction-grating', 'exponential-growth'],
+  'src/informatics/techniques/DpClassics.tsx': ['sequence', 'diffraction-grating', 'greedy-decoding', 'friction', 'wto'],
+  'src/informatics/techniques/DynamicProgramming.tsx': ['sequence', 'diffraction-grating', 'greedy-decoding', 'exponential-growth'],
+  'src/informatics/techniques/Recursion.tsx': ['exponential-growth'],
+  // редица от клетки/стъпки; пореден номер на байт; пирамидата като структура от данни; възли на дърво; честоти на знаци
+  'src/informatics/structures/ArraysLists.tsx': ['sequence', 'atomic-number'],
+  'src/informatics/structures/StackQueue.tsx': ['sequence'],
+  'src/informatics/structures/HashTables.tsx': ['wto', 'sequence', 'black-box-model'],
+  'src/informatics/structures/SearchTrees.tsx': ['pyramid', 'standing-wave'],
+  'src/informatics/structures/HeapQueue.tsx': ['pyramid'],
+  'src/informatics/structures/RangeQueries.tsx': ['wto', 'zero-of-function', 'pyramid', 'standing-wave', 'frequency'],
+  'src/informatics/sorting/SearchAlgorithms.tsx': ['range', 'zero-of-function'],
+  // инверсии в масив, не температурни; редици от стъпки
+  'src/informatics/sorting/SimpleSorts.tsx': ['wto', 'temperature-inversion', 'sequence'],
   // „три в редица“ в морския шах
   'src/ai/history/ThinkingMachines.tsx': ['sequence'],
   // нулите на XOR, модата по експертните системи, „по подобие на“

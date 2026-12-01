@@ -83,7 +83,9 @@ export default function JugsLab() {
           ? `Браво! Отмери ${target} l с ${moves} действия.`
           : possible
             ? `Цел: точно ${target} l в една от каните. Действия: ${moves}.`
-            : `Невъзможно: НОД(${capA}, ${capB}) = ${g}, а ${target} не се дели на ${g}${target > Math.max(capA, capB) ? ' (и не се побира в каните)' : ''}.`}
+            : target % g !== 0
+              ? `Невъзможно: НОД(${capA}, ${capB}) = ${g}, а ${target} не се дели на ${g}.`
+              : `Невъзможно: ${target} l не се побират в нито една от каните.`}
       </Note>
       <Sliders>
         <Slider label="A, l" value={capA} onChange={v => {
