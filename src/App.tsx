@@ -166,6 +166,16 @@ const HashTables = lazy(() => import('./informatics/structures/HashTables').then
 const SearchTrees = lazy(() => import('./informatics/structures/SearchTrees').then(m => ({default: m.SearchTrees})));
 const HeapQueue = lazy(() => import('./informatics/structures/HeapQueue').then(m => ({default: m.HeapQueue})));
 const RangeQueries = lazy(() => import('./informatics/structures/RangeQueries').then(m => ({default: m.RangeQueries})));
+const GraphBasics = lazy(() => import('./informatics/graphs/GraphBasics').then(m => ({default: m.GraphBasics})));
+const GraphTraversal = lazy(() => import('./informatics/graphs/GraphTraversal').then(m => ({default: m.GraphTraversal})));
+const ShortestPaths = lazy(() => import('./informatics/graphs/ShortestPaths').then(m => ({default: m.ShortestPaths})));
+const SpanningTrees = lazy(() => import('./informatics/graphs/SpanningTrees').then(m => ({default: m.SpanningTrees})));
+const TopologicalSort = lazy(() => import('./informatics/graphs/TopologicalSort').then(m => ({default: m.TopologicalSort})));
+const StringMatching = lazy(() => import('./informatics/strings/StringMatching').then(m => ({default: m.StringMatching})));
+const CompGeometry = lazy(() => import('./informatics/strings/CompGeometry').then(m => ({default: m.CompGeometry})));
+const Automata = lazy(() => import('./informatics/limits/Automata').then(m => ({default: m.Automata})));
+const TuringMachines = lazy(() => import('./informatics/limits/TuringMachines').then(m => ({default: m.TuringMachines})));
+const PvsNP = lazy(() => import('./informatics/limits/PvsNP').then(m => ({default: m.PvsNP})));
 const ThinkingMachines = lazy(() => import('./ai/history/ThinkingMachines').then(m => ({default: m.ThinkingMachines})));
 const RulesVsLearning = lazy(() => import('./ai/history/RulesVsLearning').then(m => ({default: m.RulesVsLearning})));
 const DeepLearningEra = lazy(() => import('./ai/history/DeepLearningEra').then(m => ({default: m.DeepLearningEra})));
@@ -517,6 +527,22 @@ function App() {
                 <Route path="search-trees" element={<SearchTrees />} />
                 <Route path="heap" element={<HeapQueue />} />
                 <Route path="range-queries" element={<RangeQueries />} />
+              </Route>
+              <Route path="graphs">
+                <Route path="representation" element={<GraphBasics />} />
+                <Route path="traversal" element={<GraphTraversal />} />
+                <Route path="shortest-paths" element={<ShortestPaths />} />
+                <Route path="spanning-trees" element={<SpanningTrees />} />
+                <Route path="topological" element={<TopologicalSort />} />
+              </Route>
+              <Route path="strings">
+                <Route path="matching" element={<StringMatching />} />
+                <Route path="geometry" element={<CompGeometry />} />
+              </Route>
+              <Route path="limits">
+                <Route path="automata" element={<Automata />} />
+                <Route path="turing" element={<TuringMachines />} />
+                <Route path="p-vs-np" element={<PvsNP />} />
               </Route>
             </Route>
             <Route path="ai">

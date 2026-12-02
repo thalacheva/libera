@@ -410,6 +410,34 @@ export const informaticsTopics = [
       { name: 'Заявки за интервали', path: '/range-queries' },
     ],
   },
+  {
+    name: 'Графи',
+    path: '/informatics/graphs',
+    subtopics: [
+      { name: 'Графи и представянето им', path: '/representation' },
+      { name: 'Обхождане в ширина и дълбочина', path: '/traversal' },
+      { name: 'Най-къси пътища', path: '/shortest-paths' },
+      { name: 'Минимално покриващо дърво', path: '/spanning-trees' },
+      { name: 'Топологично сортиране', path: '/topological' },
+    ],
+  },
+  {
+    name: 'Низове и геометрия',
+    path: '/informatics/strings',
+    subtopics: [
+      { name: 'Търсене в текст', path: '/matching' },
+      { name: 'Изчислителна геометрия', path: '/geometry' },
+    ],
+  },
+  {
+    name: 'Граници на изчисленията',
+    path: '/informatics/limits',
+    subtopics: [
+      { name: 'Автомати и регулярни изрази', path: '/automata' },
+      { name: 'Машина на Тюринг и неразрешими задачи', path: '/turing' },
+      { name: 'P срещу NP', path: '/p-vs-np' },
+    ],
+  },
 ];
 
 // Изкуствен интелект: в менюто са само групите, в които вече има уроци (целият план е в README).

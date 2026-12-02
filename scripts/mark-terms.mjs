@@ -38,6 +38,18 @@ const files = only.length ? lessons.filter(([f]) => only.includes(f)) : lessons;
 
 // Споменавания в друг смисъл („съпротивление на въздуха“, „напрежение на Хъбъл“…) – не ги отбелязваме
 const SKIP = {
+  // „сто“ е числото, не СТО; Естер е име; община, тъкан, разтвор, ускорение, редица и равносилни са в общия смисъл
+  'src/informatics/strings/StringMatching.tsx': ['wto'],
+  'src/informatics/strings/CompGeometry.tsx': ['municipality', 'tissue', 'ester'],
+  'src/informatics/limits/Automata.tsx': ['wto', 'combination'],
+  'src/informatics/limits/TuringMachines.tsx': ['sequence', 'equivalent-transformations'],
+  'src/informatics/limits/PvsNP.tsx': ['wto', 'proportion', 'acceleration', 'solution'],
+  // графи: компоненти на граф, решетка от клетки, възли на мрежа, пирамидата е двоичната (не тялото), редица в общия смисъл
+  'src/informatics/graphs/GraphBasics.tsx': ['sequence', 'dominance-hierarchy', 'pyramid', 'vector-components', 'standing-wave', 'diffraction-grating', 'even-function'],
+  'src/informatics/graphs/GraphTraversal.tsx': ['vector-components', 'diffraction-grating', 'scale'],
+  'src/informatics/graphs/ShortestPaths.tsx': ['diffraction-grating', 'standing-wave'],
+  'src/informatics/graphs/SpanningTrees.tsx': ['wto', 'vector-components', 'pyramid', 'sequence', 'proportion'],
+  'src/informatics/graphs/TopologicalSort.tsx': ['sequence', 'water-spring', 'pyramid', 'vector-components'],
   // географски меридиан, не небесният
   'src/geography/maps/Coordinates.tsx': ['celestial-meridian'],
   // меридианът на картата; увеличение на лицата; напречна проекция, не вълна
