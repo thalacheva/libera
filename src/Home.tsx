@@ -92,11 +92,11 @@ export function Home() {
       <div className="max-w-5xl mx-auto">
         <div className="bg-gradient-to-br from-blue-600 to-indigo-800 text-white p-5 sm:p-10 rounded-2xl mb-8 shadow-lg">
           <h1 className="text-2xl sm:text-4xl font-bold tracking-tight mb-3 sm:mb-4 text-balance">
-            Интерактивни уроци по математика, физика, астрономия, химия, биология, география, информатика и изкуствен интелект
+            Интерактивни уроци на български
           </h1>
           <p className="text-base sm:text-xl leading-relaxed text-blue-50 max-w-3xl mb-5 sm:mb-6">
-            Libera е безплатен сайт на български за ученици, които искат да разберат материала, а не само да го
-            запомнят – и за всички, които се готвят за олимпиада. Без регистрация: отваряш урок и започваш.
+            Libera е безплатен сайт за ученици, които искат да разберат материала, а не само да го запомнят. Без
+            регистрация: избираш предмет и започваш.
           </p>
           <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
             {SUBJECTS.map(({to, label, icon: Icon}, i) => (
@@ -105,9 +105,8 @@ export function Home() {
                 to={to}
                 className={
                   'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold transition-colors sm:justify-start ' +
-                  (i === 0
-                    ? `${SUBJECTS.length % 2 ? 'col-span-2 ' : ''}bg-white text-indigo-700 shadow-sm hover:bg-blue-50`
-                    : 'bg-white/15 text-white ring-1 ring-white/40 hover:bg-white/25')
+                  'bg-white/15 text-white ring-1 ring-white/40 hover:bg-white/25' +
+                  (i === 0 && SUBJECTS.length % 2 ? ' col-span-2' : '')
                 }
               >
                 <Icon size={18} className="flex-shrink-0" /> {label}
@@ -118,7 +117,7 @@ export function Home() {
 
         <section className="mb-8 sm:mb-10">
           <h2 className="text-xl sm:text-2xl font-semibold mb-1">Приятели на Libera</h2>
-          <p className="mb-3 sm:mb-4 text-sm text-gray-600 dark:text-gray-400">Други безплатни сайтове за учене, които препоръчваме.</p>
+          <p className="mb-3 sm:mb-4 text-sm text-gray-600 dark:text-gray-400">Други сайтове за учене, които препоръчваме.</p>
           <div className={`grid gap-3 ${FRIENDS.length > 1 ? 'sm:grid-cols-2' : ''}`}>
             {FRIENDS.map(f => {
               const subject = SUBJECTS.find(s => s.to === `/${f.area}`);
