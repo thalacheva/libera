@@ -1,4 +1,4 @@
-import {ArrowRight, Atom, Binary, BookA, BookMarked, Brain, CheckCircle2, ChevronRight, FlaskConical, Globe, Leaf, Sigma, Telescope} from 'lucide-react';
+import {ArrowRight, Atom, Binary, BookA, BookMarked, Brain, CheckCircle2, ChevronRight, ExternalLink, FlaskConical, Globe, Leaf, Sigma, Telescope} from 'lucide-react';
 import {useEffect, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {lessonPages} from '~/pages';
@@ -109,6 +109,17 @@ const SECTIONS: Record<
     accent: 'text-purple-700 dark:text-purple-300',
     hover: 'hover:border-purple-300 dark:hover:border-purple-500/50',
   },
+};
+
+/** Външни безплатни сайтове, които препоръчваме в края на раздела – не са реклама, а приятелски връзки. */
+const FRIENDS: Partial<Record<Area, {name: string; url: string; about: string}[]>> = {
+  chemistry: [
+    {
+      name: 'ChemLabBG',
+      url: 'https://chemlabbg.com',
+      about: 'Безплатна платформа по химия и опазване на околната среда – уроци, аудиоуроци и онлайн тестове за 7., 8. и 9. клас.',
+    },
+  ],
 };
 
 const aboutOf = (path: string) => lessonPages.find(p => p.path === path)?.about;
@@ -245,6 +256,32 @@ export function SectionHome({area}: {area: Area}) {
             </ul>
           </section>
         ))}
+
+        {!found && FRIENDS[area] && (
+          <section className="mt-14 border-t border-gray-200 pt-8 dark:border-gray-800">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Още места за учене</h2>
+            <p className="mb-4 text-sm text-gray-600 dark:text-gray-400">Други безплатни сайтове, които препоръчваме.</p>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {FRIENDS[area].map(f => (
+                <li key={f.url}>
+                  <a
+                    href={f.url}
+                    target="_blank"
+                    rel="noopener"
+                    className={`group flex h-full flex-col rounded-xl border border-gray-200 bg-white p-4 hover:shadow-sm transition dark:border-gray-800 dark:bg-gray-900 ${hover}`}
+                  >
+                    <h3 className="flex items-start gap-2 font-semibold text-gray-900 dark:text-gray-100">
+                      <span className="flex-1">{f.name}</span>
+                      <ExternalLink size={16} className="flex-shrink-0 mt-1 text-gray-400" aria-label="отваря се в нов раздел" />
+                    </h3>
+                    <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{f.about}</p>
+                    <p className={`mt-2 text-xs ${accent}`}>{new URL(f.url).hostname}</p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </main>
   );
