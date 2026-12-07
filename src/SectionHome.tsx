@@ -2,6 +2,7 @@ import {ArrowRight, Atom, Binary, BookA, BookMarked, Brain, CheckCircle2, Chevro
 import {useEffect, useState} from 'react';
 import {Link} from 'react-router-dom';
 import {lessonPages} from '~/pages';
+import {FRIENDS} from '~/friends';
 import {hasActivity, lessonProgress} from '~/progress';
 import {SearchInput} from '~/LessonSearch';
 import {searchLessons} from '~/lessonIndex';
@@ -111,17 +112,6 @@ const SECTIONS: Record<
   },
 };
 
-/** Външни безплатни сайтове, които препоръчваме в края на раздела – не са реклама, а приятелски връзки. */
-const FRIENDS: Partial<Record<Area, {name: string; url: string; about: string}[]>> = {
-  chemistry: [
-    {
-      name: 'ChemLabBG',
-      url: 'https://chemlabbg.com',
-      about: 'Безплатна платформа по химия и опазване на околната среда – уроци, аудиоуроци и онлайн тестове за 7., 8. и 9. клас.',
-    },
-  ],
-};
-
 const aboutOf = (path: string) => lessonPages.find(p => p.path === path)?.about;
 
 /** Начална страница на раздел: всички уроци по групи, с кратко описание и отметка за започнатите. */
@@ -224,6 +214,27 @@ export function SectionHome({area}: {area: Area}) {
           </Link>
         )}
 
+        {!found &&
+          FRIENDS.filter(f => f.area === area).map(f => (
+            <a
+              key={f.url}
+              href={f.url}
+              target="_blank"
+              rel="noopener"
+              className={`group mb-10 flex items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 hover:shadow-sm transition dark:border-gray-800 dark:bg-gray-900 ${hover}`}
+            >
+              <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gray-50 dark:bg-gray-800 ${accent}`}>
+                <Icon size={24} />
+              </div>
+              <div className="flex-1">
+                <p className={`text-xs font-medium uppercase tracking-wide ${accent}`}>Препоръчваме · {new URL(f.url).hostname}</p>
+                <h2 className="font-semibold">{f.name}</h2>
+                <p className="text-sm text-gray-600 dark:text-gray-400">{f.about}</p>
+              </div>
+              <ExternalLink size={18} className="flex-shrink-0 text-gray-400" aria-label="отваря се в нов раздел" />
+            </a>
+          ))}
+
         {groups.map(group => (
           <section key={group.name} className="mb-10">
             {!single && (
@@ -256,32 +267,6 @@ export function SectionHome({area}: {area: Area}) {
             </ul>
           </section>
         ))}
-
-        {!found && FRIENDS[area] && (
-          <section className="mt-14 border-t border-gray-200 pt-8 dark:border-gray-800">
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Още места за учене</h2>
-            <p className="mb-4 text-sm text-gray-600 dark:text-gray-400">Други безплатни сайтове, които препоръчваме.</p>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {FRIENDS[area].map(f => (
-                <li key={f.url}>
-                  <a
-                    href={f.url}
-                    target="_blank"
-                    rel="noopener"
-                    className={`group flex h-full flex-col rounded-xl border border-gray-200 bg-white p-4 hover:shadow-sm transition dark:border-gray-800 dark:bg-gray-900 ${hover}`}
-                  >
-                    <h3 className="flex items-start gap-2 font-semibold text-gray-900 dark:text-gray-100">
-                      <span className="flex-1">{f.name}</span>
-                      <ExternalLink size={16} className="flex-shrink-0 mt-1 text-gray-400" aria-label="отваря се в нов раздел" />
-                    </h3>
-                    <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{f.about}</p>
-                    <p className={`mt-2 text-xs ${accent}`}>{new URL(f.url).hostname}</p>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
       </div>
     </main>
   );

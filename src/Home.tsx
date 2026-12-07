@@ -1,6 +1,7 @@
-import {Atom, Binary, BookA, BookMarked, Brain, ChevronDown, ChevronRight, FlaskConical, Globe, Leaf, PencilLine, Sigma, Target, Telescope, TrendingUp, Trophy} from 'lucide-react';
+import {Atom, Binary, BookA, BookMarked, Brain, ChevronDown, ChevronRight, ExternalLink, FlaskConical, Globe, Leaf, PencilLine, Sigma, Target, Telescope, TrendingUp, Trophy} from 'lucide-react';
 import {useState, type ReactNode} from 'react';
 import {Link} from 'react-router-dom';
+import {FRIENDS} from '~/friends';
 import LessonSearch from '~/LessonSearch';
 import {astronomyTopics, biologyTopics, chemistryTopics, aiTopics, geographyTopics, informaticsTopics, isWip, lessonCount, mathTopics, physicsTopics} from '~/topics';
 
@@ -114,6 +115,39 @@ export function Home() {
             ))}
           </div>
         </div>
+
+        <section className="mb-8 sm:mb-10">
+          <h2 className="text-xl sm:text-2xl font-semibold mb-1">Приятели на Libera</h2>
+          <p className="mb-3 sm:mb-4 text-sm text-gray-600 dark:text-gray-400">Други безплатни сайтове за учене, които препоръчваме.</p>
+          <div className={`grid gap-3 ${FRIENDS.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+            {FRIENDS.map(f => {
+              const subject = SUBJECTS.find(s => s.to === `/${f.area}`);
+              const Icon = subject?.icon ?? ExternalLink;
+              return (
+                <a
+                  key={f.url}
+                  href={f.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="group flex items-center gap-3 sm:gap-4 rounded-xl border border-gray-200 bg-white p-3 sm:p-4 hover:border-indigo-300 hover:shadow-sm transition dark:border-gray-800 dark:bg-gray-900 dark:hover:border-indigo-500/50"
+                >
+                  <div className="flex h-10 w-10 sm:h-12 sm:w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gray-50 dark:bg-gray-800">
+                    <Icon size={24} className={subject?.accent.icon} />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-semibold">
+                      {f.name}
+                      {subject && <span className={`ml-2 text-xs font-medium ${subject.accent.title}`}>{subject.label}</span>}
+                    </h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{f.about}</p>
+                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">{new URL(f.url).hostname}</p>
+                  </div>
+                  <ExternalLink size={18} className="flex-shrink-0 text-gray-400 group-hover:text-indigo-500" aria-label="отваря се в нов раздел" />
+                </a>
+              );
+            })}
+          </div>
+        </section>
 
         <section className="mb-8 sm:mb-10">
           <LessonSearch />
